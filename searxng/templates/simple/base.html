@@ -22,6 +22,139 @@
   {% if get_setting('server.limiter') or get_setting('server.public_instance') %}
   <link rel="stylesheet" href="{{ url_for('client_token', token=link_token) }}" type="text/css">
   {% endif %}
+
+  <!-- Search123 Swiss-minimal UI layer: presentation only; SearXNG behavior remains upstream. -->
+  <style>
+    :root {
+      --s123-ink: #20252b;
+      --s123-muted: #68717b;
+      --s123-paper: #f7f8f7;
+      --s123-surface: #ffffff;
+      --s123-line: #e2e6e3;
+      --s123-accent: #315f50;
+      --s123-accent-hover: #244b3e;
+      --s123-radius: 10px;
+      color-scheme: light;
+    }
+    html.theme-dark, html[data-theme="dark"] {
+      --s123-ink: #e8ece9;
+      --s123-muted: #a4aea8;
+      --s123-paper: #171c19;
+      --s123-surface: #202722;
+      --s123-line: #354139;
+      --s123-accent: #9ac5ae;
+      --s123-accent-hover: #b7d8c6;
+      color-scheme: dark;
+    }
+    html, body {
+      background: var(--s123-paper);
+      color: var(--s123-ink);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -0.01em;
+    }
+    body { line-height: 1.65; }
+    #main_index, #main_results, #main_preferences, #main_about,
+    #main_stats, #main_info {
+      max-width: 1160px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(18px, 4vw, 48px);
+      padding-right: clamp(18px, 4vw, 48px);
+    }
+    #links_on_top {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 18px clamp(18px, 4vw, 48px);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    #links_on_top a {
+      color: var(--s123-muted);
+      border: 1px solid var(--s123-line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      text-decoration: none;
+      transition: background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    #links_on_top a:hover {
+      color: var(--s123-ink);
+      background: var(--s123-surface);
+      border-color: var(--s123-muted);
+    }
+    input[type="text"], input[type="search"], input[type="url"],
+    input[type="password"], select, textarea {
+      min-height: 46px;
+      border: 1px solid var(--s123-line) !important;
+      border-radius: var(--s123-radius) !important;
+      background: var(--s123-surface) !important;
+      color: var(--s123-ink) !important;
+      box-shadow: none !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid color-mix(in srgb, var(--s123-accent) 20%, transparent) !important;
+      border-color: var(--s123-accent) !important;
+    }
+    button, input[type="submit"], .button {
+      border-radius: 8px !important;
+      box-shadow: none !important;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    button:hover, input[type="submit"]:hover, .button:hover {
+      transform: translateY(-1px);
+    }
+    a { text-underline-offset: 3px; }
+    a, .result_header a, .result a {
+      color: var(--s123-accent);
+    }
+    a:hover, .result_header a:hover, .result a:hover {
+      color: var(--s123-accent-hover);
+    }
+    .result, .result-default, .result-images, .result-videos,
+    .result-news, .result-map, .result-torrents {
+      border-radius: var(--s123-radius);
+    }
+    .result-default {
+      padding: 15px 18px;
+      margin: 0 0 12px;
+      background: var(--s123-surface);
+      border: 1px solid var(--s123-line);
+    }
+    .result_header, .result h3 {
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+    }
+    .result .content, .result-content {
+      color: var(--s123-ink);
+      line-height: 1.65;
+    }
+    .result .url, .result .published_date, .result .engines,
+    .result .metadata, .result .break {
+      color: var(--s123-muted);
+    }
+    .dialog-error {
+      border-radius: var(--s123-radius);
+    }
+    footer {
+      max-width: 1160px;
+      margin: 64px auto 0;
+      padding: 22px clamp(18px, 4vw, 48px) 34px;
+      border-top: 1px solid var(--s123-line);
+      color: var(--s123-muted);
+      font-size: .88rem;
+      text-align: center;
+      background: transparent;
+    }
+    footer a { color: var(--s123-muted); }
+    @media (max-width: 700px) {
+      #links_on_top { justify-content: center; flex-wrap: wrap; }
+      .result-default { padding: 13px 14px; }
+      footer { margin-top: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
   {% block head %}
   <link title="{{ instance_name }}" type="application/opensearchdescription+xml" rel="search" href="{{ opensearch_url }}">
   {% endblock %}
