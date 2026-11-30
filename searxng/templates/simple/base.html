@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html class="no-js theme-{{ preferences.get_value('simple_style') or 'auto' }} center-alignment-{{ preferences.get_value('center_alignment') and 'yes' or 'no' }}" lang="{{ locale_rfc5646 }}" {% if rtl %}dir="rtl"{% endif %}>
+<html class="no-js theme-{{ preferences.get_value('simple_style') or 'auto' }} center-alignment-{{ preferences.get_value('center_alignment') and 'yes' or 'no' }}" lang="{{ locale_rfc5646 }}" {% if rtl %} dir="rtl"{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="endpoint" content="{{ endpoint }}">
-  <meta name="description" content="Search123 — a privacy-conscious metasearch instance powered by SearXNG">
+  <meta name="description" content="SearXNG — a privacy-respecting, open metasearch engine">
+  <meta name="keywords" content="SearXNG, search, search engine, metasearch, meta search">
   <meta name="generator" content="searxng/{{ searxng_version }}">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noarchive">
@@ -22,150 +23,20 @@
   {% if get_setting('server.limiter') or get_setting('server.public_instance') %}
   <link rel="stylesheet" href="{{ url_for('client_token', token=link_token) }}" type="text/css">
   {% endif %}
-
-  <!-- Search123 Swiss-minimal UI layer: presentation only; SearXNG behavior remains upstream. -->
   <style>
-    :root {
-      --s123-ink: #20252b;
-      --s123-muted: #68717b;
-      --s123-paper: #f7f8f7;
-      --s123-surface: #ffffff;
-      --s123-line: #e2e6e3;
-      --s123-accent: #315f50;
-      --s123-accent-hover: #244b3e;
-      --s123-radius: 16px;
-      --s123-radius-control: 13px;
-      --s123-radius-pill: 999px;
-      color-scheme: light;
+    /* Search123: minimal radius-only layer. Original SearXNG colors and layout stay untouched. */
+    #q, input[type="search"] { border-radius: 999px !important; }
+    input[type="text"], input[type="url"], input[type="password"],
+    select, textarea { border-radius: 10px !important; }
+    button, input[type="submit"], .btn, .button {
+      border-radius: 10px !important;
     }
-    html.theme-dark, html[data-theme="dark"] {
-      --s123-ink: #e8ece9;
-      --s123-muted: #a4aea8;
-      --s123-paper: #171c19;
-      --s123-surface: #202722;
-      --s123-line: #354139;
-      --s123-accent: #9ac5ae;
-      --s123-accent-hover: #b7d8c6;
-      color-scheme: dark;
-    }
-    html, body {
-      background: var(--s123-paper);
-      color: var(--s123-ink);
-      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-      letter-spacing: -0.01em;
-    }
-    body { line-height: 1.65; }
-    #main_index, #main_results, #main_preferences, #main_about,
-    #main_stats, #main_info {
-      max-width: 1160px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: clamp(18px, 4vw, 48px);
-      padding-right: clamp(18px, 4vw, 48px);
-    }
-    #links_on_top {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      padding: 18px clamp(18px, 4vw, 48px);
-      max-width: 1160px;
-      margin: 0 auto;
-    }
-    #links_on_top a {
-      color: var(--s123-muted);
-      border: 1px solid var(--s123-line);
-      border-radius: var(--s123-radius-pill);
-      padding: 8px 15px;
-      text-decoration: none;
-      transition: background .16s ease, color .16s ease, border-color .16s ease;
-    }
-    #links_on_top a:hover {
-      color: var(--s123-ink);
-      background: var(--s123-surface);
-      border-color: var(--s123-muted);
-    }
-    input[type="text"], input[type="search"], input[type="url"],
-    input[type="password"], select, textarea {
-      min-height: 46px;
-      border: 1px solid var(--s123-line) !important;
-      border-radius: var(--s123-radius) !important;
-      background: var(--s123-surface) !important;
-      color: var(--s123-ink) !important;
-      box-shadow: none !important;
-    }
-    /* A softer, contemporary search control, without changing its behavior. */
-    #q, input[type="search"] {
-      min-height: 54px;
-      padding-inline: 20px;
-      border-radius: var(--s123-radius-pill) !important;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 3px solid color-mix(in srgb, var(--s123-accent) 20%, transparent) !important;
-      border-color: var(--s123-accent) !important;
-    }
-    button, input[type="submit"], .button {
-      border-radius: var(--s123-radius-control) !important;
-      box-shadow: none !important;
-      transition: background .16s ease, border-color .16s ease, transform .16s ease;
-    }
-    button:hover, input[type="submit"]:hover, .button:hover {
-      transform: translateY(-1px);
-    }
-    a { text-underline-offset: 3px; }
-    a, .result_header a, .result a {
-      color: var(--s123-accent);
-    }
-    a:hover, .result_header a:hover, .result a:hover {
-      color: var(--s123-accent-hover);
-    }
+    #links_on_top a { border-radius: 999px; }
     .result, .result-default, .result-images, .result-videos,
     .result-news, .result-map, .result-torrents {
-      border-radius: var(--s123-radius);
+      border-radius: 12px;
     }
-    .result-default {
-      padding: 17px 20px;
-      margin: 0 0 12px;
-      background: var(--s123-surface);
-      border: 1px solid var(--s123-line);
-      transition: border-color .16s ease, background .16s ease;
-    }
-    .result-default:hover {
-      border-color: color-mix(in srgb, var(--s123-accent) 28%, var(--s123-line));
-    }
-    .result_header, .result h3 {
-      line-height: 1.35;
-      letter-spacing: -0.025em;
-    }
-    .result .content, .result-content {
-      color: var(--s123-ink);
-      line-height: 1.65;
-    }
-    .result .url, .result .published_date, .result .engines,
-    .result .metadata, .result .break {
-      color: var(--s123-muted);
-    }
-    .dialog-error {
-      border-radius: var(--s123-radius);
-    }
-    footer {
-      max-width: 1160px;
-      margin: 64px auto 0;
-      padding: 22px clamp(18px, 4vw, 48px) 34px;
-      border-top: 1px solid var(--s123-line);
-      color: var(--s123-muted);
-      font-size: .88rem;
-      text-align: center;
-      background: transparent;
-    }
-    footer a { color: var(--s123-muted); }
-    @media (max-width: 700px) {
-      #links_on_top { justify-content: center; flex-wrap: wrap; }
-      .result-default { padding: 14px 16px; }
-      footer { margin-top: 40px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
-    }
+    .dialog-error { border-radius: 12px; }
   </style>
   {% block head %}
   <link title="{{ instance_name }}" type="application/opensearchdescription+xml" rel="search" href="{{ opensearch_url }}">
@@ -175,50 +46,66 @@
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.png') }}">
   <link rel="manifest" href="{{ url_for('manifest') }}" />
 </head>
-<body class="{{ endpoint }}_endpoint">
-  <main id="main_{{ self._TemplateReference__context.name|replace('simple/', '')|replace('.html', '') }}" class="{{ body_class }}">
+<body class="{{ endpoint }}_endpoint" >
+  <main id="main_{{  self._TemplateReference__context.name|replace("simple/", "")|replace(".html", "") }}" class="{{body_class}}">
     {% if errors %}
-    <div class="dialog-error" role="alert">
-      <a href="#" class="close" aria-label="close" title="close">×</a>
-      <ul>
-        {% for message in errors %}
-        <li>{{ message }}</li>
-        {% endfor %}
-      </ul>
-    </div>
+        <div class="dialog-error" role="alert">
+            <a href="#" class="close" aria-label="close" title="close">×</a>
+            <ul>
+            {% for message in errors %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        </div>
     {% endif %}
 
     <nav id="links_on_top">
       {%- from 'simple/icons.html' import icon_big -%}
       {%- block linkto_about -%}
-      <a href="{{ url_for('info', pagename='about') }}" class="link_on_top_about">{{ icon_big('information-circle') }}<span>{{ _('About') }}</span></a>
+        <a href="{{ url_for('info', pagename='about') }}" class="link_on_top_about">{{ icon_big('information-circle') }}<span>{{ _('About') }}</span></a>
+      {%- endblock -%}
+      {%- block linkto_donate -%}
+        {%- if donation_url -%}
+        <a href="{{ donation_url }}" class="link_on_top_donate">{{ icon_big('heart') }}<span>{{ _('Donate') }}</span></a>
+        {%- endif -%}
       {%- endblock -%}
       {%- block linkto_preferences -%}
-      {%- if request.args.get('preferences') -%}
-      <a href="{{ url_for('preferences') }}?preferences={{ request.args.get('preferences') }}&preferences_preview_only=true" class="link_on_top_preferences">{{ icon_big('settings') }}<span>{{ _('Preferences') }}</span></a>
-      {%- else -%}
-      <a href="{{ url_for('preferences') }}" class="link_on_top_preferences">{{ icon_big('settings') }}<span>{{ _('Preferences') }}</span></a>
-      {%- endif -%}
+        {%- if request.args.get('preferences') -%}
+          <a href="{{ url_for('preferences') }}?preferences={{ request.args.get('preferences') }}&preferences_preview_only=true" class="link_on_top_preferences">{{ icon_big('settings') }}<span>{{ _('Preferences') }}</span></a>
+        {%- else -%}
+          <a href="{{ url_for('preferences') }}" class="link_on_top_preferences">{{ icon_big('settings') }}<span>{{ _('Preferences') }}</span></a>
+        {%- endif -%}
       {%- endblock -%}
     </nav>
-
-    {% block header %}{% endblock %}
-    {% block content %}{% endblock %}
+    {% block header %}
+    {% endblock %}
+    {% block content %}
+    {% endblock %}
   </main>
-
   <footer>
     <p>
-      Search123 is hosted by Cheesy Studios
-      and powered by <a href="https://github.com/searxng/searxng">SearXNG</a>.<br>
-      Open-source technology licensed under
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a>.<br>
-      Source code: <a href="https://github.com/Kaasplank1234/Search123">Search123 on GitHub</a>
-      | <a href="https://github.com/Kaasplank1234/Search123/issues">Issue tracker</a>
-      {% if enable_metrics %}| <a href="{{ url_for('stats') }}">Engine stats</a>{% endif %}
-      {% if get_setting('general.privacypolicy_url') %}| <a href="{{ get_setting('general.privacypolicy_url') }}">Privacy policy</a>{% endif %}
-      {% for title, link in get_setting('brand.custom.links').items() %}
-      | <a href="{{ link }}">{{ _(title) }}</a>
-      {% endfor %}
+    Search123 is hosted by
+Cheesy Studios
+and powered by
+<a href="https://github.com/searxng/searxng">SearXNG</a>.<br>
+Open-source technology licensed under
+<a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a>.<br>
+© 2026 Cheesy Studios — Search123<br>
+        <a href="https://github.com/Kaasplank1234/Search123">{{ _('Source code') }}</a>
+        | <a href="{{ get_setting('brand.issue_url') }}">{{ _('Issue tracker') }}</a>
+        {% if enable_metrics %}| <a href="{{ url_for('stats') }}">{{ _('Engine stats') }}</a>{% endif %}
+        {% if get_setting('brand.public_instances') %}
+        | <a href="{{ get_setting('brand.public_instances') }}">{{ _('Public instances') }}</a>
+        {% endif %}
+        {% if get_setting('general.privacypolicy_url') %}
+        | <a href="{{ get_setting('general.privacypolicy_url') }}">{{ _('Privacy policy') }}</a>
+        {% endif %}
+        {% if get_setting('general.contact_url') %}
+        | <a href="{{ get_setting('general.contact_url') }}">{{ _('Contact instance maintainer') }}</a>
+        {% endif %}
+        {% for title, link in get_setting('brand.custom.links').items() %}
+        | <a href="{{ link }}">{{ _(title) }}</a>
+        {% endfor %}
     </p>
   </footer>
 </body>
