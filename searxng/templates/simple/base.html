@@ -33,7 +33,9 @@
       --s123-line: #e2e6e3;
       --s123-accent: #315f50;
       --s123-accent-hover: #244b3e;
-      --s123-radius: 10px;
+      --s123-radius: 16px;
+      --s123-radius-control: 13px;
+      --s123-radius-pill: 999px;
       color-scheme: light;
     }
     html.theme-dark, html[data-theme="dark"] {
@@ -72,8 +74,8 @@
     #links_on_top a {
       color: var(--s123-muted);
       border: 1px solid var(--s123-line);
-      border-radius: 999px;
-      padding: 7px 13px;
+      border-radius: var(--s123-radius-pill);
+      padding: 8px 15px;
       text-decoration: none;
       transition: background .16s ease, color .16s ease, border-color .16s ease;
     }
@@ -91,12 +93,18 @@
       color: var(--s123-ink) !important;
       box-shadow: none !important;
     }
+    /* A softer, contemporary search control, without changing its behavior. */
+    #q, input[type="search"] {
+      min-height: 54px;
+      padding-inline: 20px;
+      border-radius: var(--s123-radius-pill) !important;
+    }
     input:focus, select:focus, textarea:focus {
       outline: 3px solid color-mix(in srgb, var(--s123-accent) 20%, transparent) !important;
       border-color: var(--s123-accent) !important;
     }
     button, input[type="submit"], .button {
-      border-radius: 8px !important;
+      border-radius: var(--s123-radius-control) !important;
       box-shadow: none !important;
       transition: background .16s ease, border-color .16s ease, transform .16s ease;
     }
@@ -115,10 +123,14 @@
       border-radius: var(--s123-radius);
     }
     .result-default {
-      padding: 15px 18px;
+      padding: 17px 20px;
       margin: 0 0 12px;
       background: var(--s123-surface);
       border: 1px solid var(--s123-line);
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .result-default:hover {
+      border-color: color-mix(in srgb, var(--s123-accent) 28%, var(--s123-line));
     }
     .result_header, .result h3 {
       line-height: 1.35;
@@ -148,7 +160,7 @@
     footer a { color: var(--s123-muted); }
     @media (max-width: 700px) {
       #links_on_top { justify-content: center; flex-wrap: wrap; }
-      .result-default { padding: 13px 14px; }
+      .result-default { padding: 14px 16px; }
       footer { margin-top: 40px; }
     }
     @media (prefers-reduced-motion: reduce) {
