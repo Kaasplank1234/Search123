@@ -24,19 +24,137 @@
   <link rel="stylesheet" href="{{ url_for('client_token', token=link_token) }}" type="text/css">
   {% endif %}
   <style>
-    /* Search123: minimal radius-only layer. Original SearXNG colors and layout stay untouched. */
-    #q, input[type="search"] { border-radius: 999px !important; }
+    /* Search123 White Rounded UI — overrides SearXNG theme colors, keeps native layout and behavior. */
+    :root,
+    html.theme-light,
+    html.theme-auto,
+    html.theme-dark {
+      color-scheme: light;
+      --color-base-font: #242a26;
+      --color-base-font-rgb: 36, 42, 38;
+      --color-base-background: #ffffff;
+      --color-base-background-mobile: #ffffff;
+      --color-url-font: #315f4a;
+      --color-url-visited-font: #6f6684;
+      --color-header-background: #ffffff;
+      --color-header-border: #e8ece9;
+      --color-footer-background: #ffffff;
+      --color-footer-border: #e8ece9;
+      --color-sidebar-background: #ffffff;
+      --color-sidebar-font: #242a26;
+      --color-sidebar-border: #e5eae6;
+      --color-backtotop-font: #424b45;
+      --color-backtotop-border: #e1e7e2;
+      --color-backtotop-background: #ffffff;
+      --color-btn-background: #315f4a;
+      --color-btn-font: #ffffff;
+      --color-show-btn-background: #eef2ef;
+      --color-show-btn-font: #26332b;
+      --color-search-border: #dce4de;
+      --color-search-shadow: 0 5px 22px rgba(27, 47, 34, .08);
+      --color-search-background: #ffffff;
+      --color-search-font: #242a26;
+      --color-search-background-hover: #f5f8f6;
+      --color-categories-item-selected-font: #315f4a;
+      --color-categories-item-border-selected: #315f4a;
+      --color-autocomplete-font: #242a26;
+      --color-autocomplete-border: #dce4de;
+      --color-autocomplete-shadow: 0 8px 24px rgba(27, 47, 34, .10);
+      --color-autocomplete-background: #ffffff;
+      --color-autocomplete-background-hover: #f3f6f4;
+      --color-answer-font: #303a33;
+      --color-answer-background: #ffffff;
+      --color-result-background: #ffffff;
+      --color-result-border: #e6ebe7;
+      --color-result-url-font: #59665e;
+      --color-result-link-font: #315f4a;
+      --color-result-link-font-highlight: #244b39;
+      --color-result-link-visited-font: #6f6684;
+      --color-result-publishdate-font: #78827b;
+      --color-result-engines-font: #68736c;
+      --color-result-search-url-border: #e6ebe7;
+      --color-result-search-url-font: #59665e;
+      --color-settings-tr-hover: #f3f6f4;
+      --color-toolkit-dialog-border: #e1e7e2;
+      --color-toolkit-dialog-background: #ffffff;
+      --color-toolkit-select-background: #f5f7f5;
+      --color-toolkit-select-border: #dce4de;
+      --color-toolkit-input-text-font: #242a26;
+    }
+
+    html, body, body #main, footer {
+      background: #ffffff !important;
+      color: #242a26;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    /* Prominent rounded search field and controls */
+    #q, input[type="search"] {
+      min-height: 54px;
+      border-radius: 999px !important;
+      padding-inline: 20px;
+      border: 1px solid #dce4de !important;
+      background: #ffffff !important;
+      box-shadow: 0 5px 22px rgba(27, 47, 34, .08) !important;
+    }
+
     input[type="text"], input[type="url"], input[type="password"],
-    select, textarea { border-radius: 10px !important; }
-    button, input[type="submit"], .btn, .button {
-      border-radius: 10px !important;
+    select, textarea {
+      border-radius: 13px !important;
+      border-color: #dce4de !important;
+      background: #ffffff !important;
+      color: #242a26 !important;
     }
-    #links_on_top a { border-radius: 999px; }
-    .result, .result-default, .result-images, .result-videos,
-    .result-news, .result-map, .result-torrents {
-      border-radius: 12px;
+
+    button, input[type="submit"], .btn, .button,
+    .category, .categories a, #categories a {
+      border-radius: 12px !important;
     }
-    .dialog-error { border-radius: 12px; }
+
+    #links_on_top a {
+      border: 1px solid #e3e9e4;
+      border-radius: 999px !important;
+      padding: 8px 14px;
+      background: #ffffff;
+    }
+
+    /* Result panels: white cards with visible soft outlines */
+    .result,
+    .result-default,
+    .result-images,
+    .result-videos,
+    .result-news,
+    .result-map,
+    .result-torrents {
+      background: #ffffff;
+      border: 1px solid #e6ebe7;
+      border-radius: 18px !important;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 14px rgba(27, 47, 34, .045);
+    }
+
+    .dialog-error, .dialog, .infobox {
+      border-radius: 16px !important;
+    }
+
+    a { text-underline-offset: 3px; }
+
+    footer {
+      border-top: 1px solid #e8ece9;
+      color: #68736c;
+    }
+
+    @media (max-width: 700px) {
+      .result, .result-default, .result-images, .result-videos,
+      .result-news, .result-map, .result-torrents {
+        padding: 15px 16px;
+        border-radius: 15px !important;
+      }
+    }
   </style>
   {% block head %}
   <link title="{{ instance_name }}" type="application/opensearchdescription+xml" rel="search" href="{{ opensearch_url }}">
