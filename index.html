@@ -11,7 +11,7 @@
     :root {
       --white: #FFFFFF;
       --black: #111111;
-      --red: #FF0000;
+      --cobalt: #0047AB;
       --gray: #999999;
       --line: #D9D9D9;
       --gutter: 24px;
@@ -30,8 +30,8 @@
     }
 
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    a:hover { color: var(--red); }
-    :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    a:hover { color: var(--cobalt); }
+    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; }
 
     .shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
     .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
@@ -60,7 +60,7 @@
       letter-spacing: -0.04em;
       text-decoration: none;
     }
-    .logo span { color: var(--red); }
+    .logo span { color: var(--cobalt); }
     .primary-nav {
       grid-column: 5 / 13;
       display: flex;
@@ -81,7 +81,7 @@
       letter-spacing: -0.075em;
       line-height: 0.88;
     }
-    .hero h1 span { color: var(--red); }
+    .hero h1 span { color: var(--cobalt); }
     .hero-lead {
       max-width: 680px;
       margin: 0 0 32px;
@@ -104,11 +104,11 @@
       font-weight: 800;
       text-decoration: none;
     }
-    .button-primary { border-color: var(--red); background: var(--red); color: var(--white); }
+    .button-primary { border-color: var(--cobalt); background: var(--cobalt); color: var(--white); }
     .button-primary:hover { background: var(--black); border-color: var(--black); color: var(--white); }
-    .button-secondary:hover { background: var(--black); color: var(--white); }
+    .button-secondary:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); }
 
-    .status-block { border-top: 8px solid var(--red); padding-top: 16px; }
+    .status-block { border-top: 8px solid var(--cobalt); padding-top: 16px; }
     .status-block p { margin: 8px 0 24px; }
     .privacy-note { color: #555555; font-size: 12px; }
 
@@ -133,11 +133,11 @@
       border-right: 1px solid var(--line);
     }
     .card:nth-child(3n) { border-right: 0; }
-    .card-index { display: block; margin-bottom: 48px; color: var(--red); font-size: 12px; font-weight: 800; }
+    .card-index { display: block; margin-bottom: 48px; color: var(--cobalt); font-size: 12px; font-weight: 800; }
     .card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; }
     .card p { margin: 0; font-size: 15px; }
 
-    .policy-strip { grid-column: 1 / 13; margin-top: 24px; padding: 24px 0; border-top: 8px solid var(--red); }
+    .policy-strip { grid-column: 1 / 13; margin-top: 24px; padding: 24px 0; border-top: 8px solid var(--cobalt); }
     .policy-strip strong { margin-right: 8px; }
 
     .project-band { background: var(--black); color: var(--white); }
@@ -149,7 +149,7 @@
     .project-copy p { margin: 0 0 24px; }
     .project-band a { color: var(--white); }
     .project-band .button { border-color: var(--white); }
-    .project-band .button:hover { background: var(--red); border-color: var(--red); }
+    .project-band .button:hover { background: var(--cobalt); border-color: var(--cobalt); }
 
     footer { padding: 48px 0 32px; }
     .footer-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
@@ -212,9 +212,7 @@
       .copyright { flex-direction: column; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
