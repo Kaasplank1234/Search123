@@ -4,105 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="-hHUPBaPVik6wKz1dvZddtDry-txJ1pUB88rbXdmGo0">
-  <meta name="description" content="Search123 is a privacy-conscious metasearch experience powered by SearXNG, with transparent hosting and open-source project practices.">
+  <meta name="description" content="Learn how Search123 handles search queries, external search providers, Cloudflare security processing, cookies, and technical logs.">
   <meta name="theme-color" content="#1a73e8">
-  <title>Search123 - Privacy-Conscious Search</title>
+  <title>Search123 — Search privacy and transparency</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --text: #333; --muted: #666; --header: rgba(255,255,255,.95);
-      --accent: #1a73e8; --start: #667eea; --end: #764ba2;
-      --border: rgba(255,255,255,.25);
-    }
-    [data-theme="dark"] {
-      --text: #e0e0e0; --muted: #b0b0b0; --header: rgba(26,26,26,.95);
-      --accent: #60a5fa; --start: #1e3a8a; --end: #7c3aed;
-      --border: rgba(255,255,255,.18);
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      min-height: 100vh; display: flex; flex-direction: column;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6; color: var(--text);
-      background: linear-gradient(135deg,var(--start),var(--end));
-      transition: background .3s,color .3s;
-    }
-    a { color: inherit; }
-    header { background: var(--header); padding: 16px 0; box-shadow: 0 2px 10px #0002; }
-    .header-content { max-width: 1200px; margin: auto; padding: 0 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    :root { --text:#333; --muted:#555; --header:rgba(255,255,255,.97); --accent:#1a73e8; --start:#667eea; --end:#764ba2; --border:rgba(255,255,255,.35); }
+    [data-theme="dark"] { --text:#e0e0e0; --muted:#c4c4c4; --header:rgba(26,26,26,.97); --accent:#8ab4f8; --start:#1e3a8a; --end:#512b7a; --border:rgba(255,255,255,.28); }
+    html { scroll-behavior:smooth; }
+    body { min-height:100vh; display:flex; flex-direction:column; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; color:var(--text); background:linear-gradient(135deg,var(--start),var(--end)); }
+    a { color:inherit; }
+    a:focus-visible, button:focus-visible { outline:3px solid #ffdf6e; outline-offset:3px; border-radius:3px; }
+    header { background:var(--header); padding:14px 0; box-shadow:0 2px 10px #0003; }
+    .header-content { max-width:1200px; margin:auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
     .logo { color:var(--accent); font-size:24px; font-weight:700; text-decoration:none; }
-    .header-controls { display:flex; align-items:center; gap:18px; }
-    nav { display:flex; align-items:center; gap:22px; }
+    .header-controls, nav { display:flex; align-items:center; gap:18px; }
+    nav { gap:22px; }
     nav a { text-decoration:none; font-size:14px; }
-    nav a:hover { color:var(--accent); }
-    .mini-cert { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:6px 9px; border:1px solid #d6b45b; border-radius:6px; background:#101827; color:#fff; text-decoration:none; box-shadow:0 2px 8px #0002; }
-    .mini-cert:hover,.mini-cert:focus-visible { border-color:#e7c875; box-shadow:0 4px 12px #0004; }
-    .mini-cert:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .mini-cert-shield { color:#e7c875; font-size:18px; line-height:1; }
-    .mini-cert-copy { display:flex; flex-direction:column; line-height:1.05; }
-    .mini-cert-brand { color:#e7c875; font-size:7px; font-weight:900; letter-spacing:.8px; }
-    .mini-cert-title { margin-top:3px; color:#fff; font-size:8px; font-weight:900; letter-spacing:.35px; }
-    .theme-toggle { width:44px; height:44px; border:2px solid var(--text); border-radius:50%; background:none; color:var(--text); font-size:20px; cursor:pointer; }
+    nav a:hover, .privacy-link:hover { text-decoration:underline; }
+    .privacy-link { display:inline-block; padding:6px 10px; border:1px solid #526276; border-radius:6px; font-size:13px; font-weight:650; }
+    .theme-toggle { width:44px; height:44px; border:2px solid currentColor; border-radius:50%; background:none; color:var(--text); font-size:20px; cursor:pointer; }
     .theme-toggle:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
     main { flex:1; }
-    .hero { max-width:950px; margin:auto; padding:64px 20px 56px; text-align:center; color:#fff; }
-    .open-source-badge { display:inline-block; margin-bottom:22px; padding:8px 16px; border:1px solid #ffffff80; border-radius:50px; background:#ffffff40; font-size:14px; font-weight:600; }
+    .hero { max-width:1000px; margin:auto; padding:54px 20px 52px; text-align:center; color:#fff; }
+    .open-source-badge { display:inline-block; margin-bottom:18px; padding:7px 15px; border:1px solid #ffffffa0; border-radius:50px; background:#17255466; font-size:14px; font-weight:600; }
     .open-source-badge a { color:#fff; }
-    h1 { font-size:clamp(2.5rem,7vw,3.8rem); margin-bottom:12px; text-shadow:0 2px 4px #0003; }
-    .hero-lead { font-size:clamp(1.2rem,3vw,1.55rem); margin-bottom:18px; }
-    .hero-copy { max-width:780px; margin:0 auto 28px; }
-    .cta-buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:28px 0; }
-    .btn { display:inline-block; padding:12px 28px; border-radius:6px; font-weight:650; text-decoration:none; transition:transform .2s,box-shadow .2s; }
-    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px #0003; }
-    .btn-primary { background:#fff; color:var(--accent); }
-    .btn-secondary { background:#ffffff30; border:2px solid #fff; color:#fff; }
-    .privacy-note { max-width:760px; margin:24px auto 0; padding:20px; border:1px solid #ffffff40; border-radius:12px; background:#ffffff26; text-align:left; }
-    .privacy-note h2 { font-size:1.2rem; margin-bottom:8px; }
-    .section-shell { padding:56px 20px; }
-    .section-shell.light { background:#ffffff12; backdrop-filter:blur(10px); }
-    .section-shell.dark { background:#00000018; }
+    h1 { font-size:clamp(2.5rem,7vw,3.8rem); margin-bottom:10px; text-shadow:0 2px 4px #0005; }
+    .hero-lead { font-size:clamp(1.2rem,3vw,1.55rem); margin-bottom:14px; }
+    .hero-copy { max-width:780px; margin:0 auto 20px; }
+    .cta-buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:24px 0; }
+    .btn { display:inline-block; padding:12px 28px; border-radius:6px; font-weight:700; text-decoration:none; }
+    .btn-primary { background:#fff; color:#174ea6; }
+    .btn-secondary { background:#17255466; border:2px solid #fff; color:#fff; }
+    .privacy-summary { max-width:800px; margin:24px auto 0; padding:20px; border:1px solid #ffffff9c; border-radius:12px; background:#172554b8; text-align:left; }
+    .privacy-summary h2 { font-size:1.2rem; margin-bottom:9px; }
+    .privacy-summary ul { padding-left:1.25rem; }
+    .privacy-summary li + li { margin-top:5px; }
+    .privacy-summary a, .section-subtitle a { color:#fff; text-decoration:underline; text-underline-offset:2px; }
+    .claim-note { margin-top:12px; font-size:.92rem; }
+    .section-shell { padding:52px 20px; }
+    .section-shell.light { background:#ffffff1a; }
+    .section-shell.dark { background:#00000024; }
     .content-container { max-width:1200px; margin:auto; }
-    .section-title { margin-bottom:20px; text-align:center; color:#fff; font-size:clamp(1.8rem,4vw,2.5rem); text-shadow:0 2px 4px #0003; }
-    .section-subtitle { max-width:780px; margin:0 auto 30px; text-align:center; color:#ffffffe8; }
+    .section-title { margin-bottom:14px; text-align:center; color:#fff; font-size:clamp(1.8rem,4vw,2.5rem); text-shadow:0 2px 4px #0005; }
+    .section-subtitle { max-width:800px; margin:0 auto 28px; text-align:center; color:#fff; }
     .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:20px; }
-    .card { padding:24px; border:1px solid var(--border); border-radius:14px; background:#ffffff20; color:#fff; backdrop-filter:blur(8px); transition:transform .2s,box-shadow .2s; }
-    .card:hover { transform:translateY(-4px); box-shadow:0 12px 30px #0003; }
-    .card h3 { margin-bottom:10px; font-size:1.2rem; }
+    .card { padding:23px; border:1px solid var(--border); border-radius:14px; background:#172554b8; color:#fff; }
+    .card h3 { margin-bottom:9px; font-size:1.15rem; }
     .card p { line-height:1.65; }
-    .card a { color:#fff; text-decoration:underline; }
-    .github-section { padding:56px 20px; background:#ffffff1a; text-align:center; color:#fff; }
+    .card a { color:#fff; text-decoration:underline; text-underline-offset:2px; }
+    .policy-callout { max-width:850px; margin:26px auto 0; padding:16px 18px; border-left:4px solid #ffdf6e; background:#172554b8; color:#fff; }
+    .github-section { padding:50px 20px; background:#17255466; text-align:center; color:#fff; }
     .github-content { max-width:850px; margin:auto; }
-    .github-section h2 { margin-bottom:14px; font-size:2rem; }
-    .github-section p { margin-bottom:24px; }
-    .github-btn { display:inline-block; padding:14px 32px; border-radius:6px; background:#fff; color:var(--accent); text-decoration:none; font-weight:700; }
-    .recognition-section { padding:52px 20px; background:#00000018; text-align:center; color:#fff; }
-    .recognition-section > p { max-width:700px; margin:0 auto 24px; color:#ffffffe8; }
-    .cheesy-cert { display:block; width:min(100%,340px); margin:16px auto; color:inherit; text-decoration:none; font-family:Arial,sans-serif; text-align:center; }
-    .cert-border { padding:22px 14px; border:3px solid #d6b45b; outline:1px solid #d6b45b; outline-offset:4px; background:#101827; color:#fff; transition:transform .2s,box-shadow .2s; }
-    .cheesy-cert:hover .cert-border,.cheesy-cert:focus-visible .cert-border { transform:translateY(-4px); box-shadow:0 10px 28px #0005; }
-    .cheesy-cert:focus-visible { outline:3px solid #fff; outline-offset:9px; }
-    .cert-brand { color:#e7c875; font-size:14px; font-weight:900; letter-spacing:3px; }
-    .cert-shield { margin:14px 0 8px; font-size:48px; }
-    .cert-title { color:#e7c875; font-size:23px; font-weight:900; letter-spacing:1px; }
-    .cert-second { font-size:27px; }
-    .cert-line { width:75%; height:1px; margin:16px auto; background:#d6b45b; }
-    .cert-recipient { font-size:20px; font-weight:900; letter-spacing:4px; }
-    .cert-footer,.cert-seal { font-size:9px; letter-spacing:1px; }
-    .cert-footer { margin-top:10px; color:#c1cad8; }
-    .cert-seal { margin-top:16px; color:#e7c875; }
-    .recognition-disclaimer { margin:24px auto 0; font-size:.85rem; }
-    footer { padding:38px 20px; background:#0003; text-align:center; color:#fff; }
+    .github-section h2 { margin-bottom:12px; font-size:2rem; }
+    .github-section p { margin-bottom:22px; }
+    .github-btn, .cheesy-studios-btn { display:inline-block; padding:12px 26px; border-radius:6px; background:#fff; color:#174ea6; text-decoration:none; font-weight:700; }
+    footer { padding:36px 20px; background:#0005; text-align:center; color:#fff; }
     .footer-content { max-width:1200px; margin:auto; }
     .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:12px 20px; margin:18px 0; }
-    .footer-links a { color:#fff; text-decoration:none; }
-    .footer-links a:hover { text-decoration:underline; }
-    .cheesy-studios-btn { display:inline-block; margin:12px 0; padding:12px 28px; border-radius:50px; background:linear-gradient(135deg,#f093fb,#f5576c); color:#fff; text-decoration:none; font-weight:700; }
-    .copyright { margin-top:18px; font-size:14px; opacity:.9; }
+    .footer-links a { color:#fff; text-underline-offset:3px; }
+    .cheesy-studios-btn { margin:10px 0; background:#fff; }
+    .copyright { margin-top:16px; font-size:14px; }
     @media(max-width:768px) {
       .header-content { flex-wrap:wrap; justify-content:center; }
       .header-controls { flex-wrap:wrap; justify-content:center; }
       nav { display:none; }
-      .hero { padding-top:44px; }
+      .hero { padding-top:38px; }
       .cta-buttons { flex-direction:column; align-items:center; }
       .btn { width:min(100%,300px); }
     }
@@ -120,13 +87,7 @@
           <a href="https://www.cheesy-studios.22web.org/homepagina">Cheesy Studios</a>
           <a href="https://www.cheesy-studios.22web.org/neem-contact-met-ons-op-faq">Contact</a>
         </nav>
-        <a href="#recognition-title" class="mini-cert" aria-label="Elevated Privacy Certification — view the full recognition">
-          <span class="mini-cert-shield" aria-hidden="true">🛡️</span>
-          <span class="mini-cert-copy">
-            <span class="mini-cert-brand">CHEESY STUDIOS</span>
-            <span class="mini-cert-title">PRIVACY CERTIFIED</span>
-          </span>
-        </a>
+        <a class="privacy-link" href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">Privacy approach · policy</a>
         <button class="theme-toggle" id="themeToggle" type="button" title="Toggle dark/light mode" aria-label="Toggle dark or light mode">🌙</button>
       </div>
     </div>
@@ -134,94 +95,71 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="page-title">
-      <div class="open-source-badge">✨ Powered by SearXNG • Maintained by <a href="https://www.cheesy-studios.22web.org/homepagina">Cheesy Studios</a></div>
+      <div class="open-source-badge">Powered by SearXNG · Maintained by <a href="https://www.cheesy-studios.22web.org/homepagina">Cheesy Studios</a></div>
       <h1 id="page-title">Search123</h1>
-      <p class="hero-lead">Privacy-conscious metasearch, powered by SearXNG</p>
-      <p class="hero-copy">Search123 aims to minimize unnecessary data collection and present a clear, transparent search experience. Hosting and security services may process technical information needed to protect and deliver the site.</p>
+      <p class="hero-lead">A metasearch engine that reduces some direct exposure to search providers</p>
+      <p class="hero-copy">Search123 sends your query to our server, which requests results from configured external search providers. We do not intentionally retain individual search histories for advertising or profiling. Security services and technical infrastructure still process data as described below and in our privacy policy.</p>
       <div class="cta-buttons">
         <a href="https://search123.dpdns.org/" class="btn btn-primary">Start Searching</a>
         <a href="https://github.com/Kaasplank1234/Search123" class="btn btn-secondary">View on GitHub</a>
       </div>
-      <div class="privacy-note">
-        <h2>🔒 Privacy-conscious operation</h2>
-        <p>Search123 is designed to reduce unnecessary data collection and avoid intrusive tracking practices. Privacy and security are not absolute guarantees: hosting and protection services, including Cloudflare, may process technical information and use essential cookies required for site delivery and security.</p>
+      <div class="privacy-summary" aria-labelledby="privacy-summary-title">
+        <h2 id="privacy-summary-title">Search123 privacy summary</h2>
+        <ul>
+          <li>Your query goes to the Search123 server and is forwarded to selected external search providers. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-2">Policy §5.2</a> · <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-3">§5.3</a></li>
+          <li>Cloudflare may process your IP address and other technical information to help protect the service. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-5">Policy §5.5</a></li>
+          <li>We do not intentionally keep individual search histories; technical request data may still be processed or logged. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §5.4</a> · <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#8-3">§8.3</a></li>
+          <li>Search123 is not entirely cookie-free: functionality or security cookies may be used. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-6">Policy §5.6</a></li>
+          <li>Search123 reduces tracking, but does not guarantee anonymity — no service can guarantee that. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-9">Policy §5.9</a></li>
+        </ul>
+        <p class="claim-note">This is Cheesy Studios' description of its own approach, not an independent or government-issued privacy certification. Read the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">full privacy policy</a>.</p>
       </div>
     </section>
 
     <section class="section-shell light" aria-labelledby="transparency-title">
       <div class="content-container">
-        <h2 class="section-title" id="transparency-title">Transparency &amp; Technology</h2>
-        <p class="section-subtitle">Search123 is an open-source metasearch project maintained by Cheesy Studios and powered by SearXNG. We aim to keep the technical foundations clear and open to inspection while acknowledging the operational realities of secure hosting.</p>
+        <h2 class="section-title" id="transparency-title">What we do and do not do</h2>
+        <p class="section-subtitle">These statements describe Search123 specifically. They are not a promise of anonymity; see the linked sections of the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">privacy policy</a>.</p>
         <div class="cards">
-          <article class="card"><h3>🔧 Search engine</h3><p>Search123 uses <a href="https://github.com/searxng/searxng" target="_blank" rel="noopener noreferrer">SearXNG</a> as its underlying metasearch engine.</p></article>
-          <article class="card"><h3>🏢 Maintainer</h3><p>Search123 is maintained by <a href="https://www.cheesy-studios.22web.org/homepagina">Cheesy Studios</a>, which manages hosting, deployment, and project maintenance.</p></article>
-          <article class="card"><h3>📜 License</h3><p>Search123 is published under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU Affero General Public License v3.0</a>.</p></article>
-          <article class="card"><h3>🛡️ Security protection</h3><p>Cloudflare and similar infrastructure services may process technical information and set essential cookies to help protect the site and deliver a secure browsing experience.</p></article>
-          <article class="card"><h3>💡 Privacy approach</h3><p>Search123 aims to reduce unnecessary data collection, avoid intrusive tracking, and be transparent about how it operates and what technical services are involved.</p></article>
-          <article class="card"><h3>📡 Project visibility</h3><p>The source repository is public on <a href="https://github.com/Kaasplank1234/Search123">GitHub</a>. Service status is published on the <a href="https://hetrixtools.com/r/78a317a660bd198f2b8f1bb286ce62f5/">uptime dashboard</a>.</p></article>
+          <article class="card"><h3>We do not intentionally build search profiles</h3><p>Search queries are not intentionally retained by Cheesy Studios for advertising or behavioral profiling. This does not mean all technical request data is immediately deleted. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §§5.2, 5.4</a></p></article>
+          <article class="card"><h3>Search is forwarded server-side</h3><p>Search123's server sends requests to selected external search providers. Those providers receive the query and request metadata associated with our server; their own policies apply. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-3">Policy §5.3</a></p></article>
+          <article class="card"><h3>Cloudflare helps protect the service</h3><p>Cloudflare may analyze IP addresses, browser/device characteristics, request headers and other security information. Security challenges and essential security cookies may be used. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-5">Policy §5.5</a></p></article>
+          <article class="card"><h3>Cookies may be present</h3><p>Search123 does not intentionally use advertising cookies to create behavioral profiles. SearXNG preferences, essential session functions, or Cloudflare security challenges may use cookies depending on configuration. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-6">Policy §5.6</a></p></article>
+          <article class="card"><h3>Technical logs and retention</h3><p>Server, hosting, or security systems may process technical request data. Logging and retention depend on the active configuration; technical records may be kept temporarily for security, maintenance, and troubleshooting. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §5.4</a> · <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#8-3">§8.3</a></p></article>
+          <article class="card"><h3>No promise of complete anonymity</h3><p>Search123 is designed to improve search privacy, not to make searches untraceable. Your browser, network, security services, search providers, and sites you visit can affect privacy. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-9">Policy §5.9</a></p></article>
         </div>
+        <p class="policy-callout"><strong>In short:</strong> Search123 reduces tracking, but guarantees no anonymity — no service does. Technical processing by infrastructure and third-party providers remains possible. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">See the full policy</a>.</p>
       </div>
     </section>
 
     <section class="section-shell dark" aria-labelledby="features-title">
       <div class="content-container">
-        <h2 class="section-title" id="features-title">🚀 Key Features</h2>
+        <h2 class="section-title" id="features-title">Features and how they work</h2>
+        <p class="section-subtitle">Privacy and operational details are qualified in the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">privacy policy</a>.</p>
         <div class="cards">
-          <article class="card"><h3>🔒 Privacy-aware design</h3><p>Privacy-conscious defaults and a transparent operational approach help avoid unnecessary collection and profiling where possible.</p></article>
-          <article class="card"><h3>🌐 Metasearch</h3><p>Aggregates results from multiple sources to give a broader overview of the web while remaining simple and usable.</p></article>
-          <article class="card"><h3>⚡ Open-source foundation</h3><p>Powered by the open-source <a href="https://github.com/searxng/searxng" target="_blank" rel="noopener noreferrer">SearXNG</a> platform and maintained in a public GitHub repository.</p></article>
-          <article class="card"><h3>🛡️ Secure delivery</h3><p>Hosting and protection services may process technical metadata and essential cookies as part of secure delivery and abuse prevention.</p></article>
-          <article class="card"><h3>🎨 Clean interface</h3><p>A simple, readable layout with responsive styling, accessible contrast, and a consistent structure across devices.</p></article>
-          <article class="card"><h3>📱 Mobile friendly</h3><p>Designed to remain usable across desktop, tablet, and mobile without unnecessary scripts or heavy dependencies.</p></article>
+          <article class="card"><h3>Metasearch with SearXNG</h3><p>Search123 uses the open-source SearXNG software to request results from configured external search providers. Provider practices are outside our control. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-2">Policy §5.2</a></p></article>
+          <article class="card"><h3>No intentional search profiling</h3><p>We do not intentionally use submitted queries for targeted advertising or behavioral profiling, and do not intentionally maintain individual search histories. Temporary technical processing can still occur. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §§5.2, 5.4</a></p></article>
+          <article class="card"><h3>Security processing</h3><p>Cloudflare helps protect Search123 from suspicious and abusive traffic and may process technical data or use security cookies. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-5">Policy §5.5</a></p></article>
+          <article class="card"><h3>Open-source foundation</h3><p>Search123 is an independently operated service using the open-source <a href="https://github.com/searxng/searxng" target="_blank" rel="noopener noreferrer">SearXNG</a> project; it is not an official service of the SearXNG team. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-1">Policy §5.1</a></p></article>
+          <article class="card"><h3>Responsive interface</h3><p>A straightforward layout designed to work across desktop, tablet, and mobile. The GitHub Pages information site is static; searches are handled by the separate Search123 service.</p></article>
+          <article class="card"><h3>Public project information</h3><p>Review the <a href="https://github.com/Kaasplank1234/Search123">Search123 repository</a> and check the <a href="https://hetrixtools.com/r/78a317a660bd198f2b8f1bb286ce62f5/">service status</a>.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section-shell light" aria-labelledby="technical-title">
-      <div class="content-container">
-        <h2 class="section-title" id="technical-title">📊 Technical Overview</h2>
-        <div class="cards">
-          <article class="card"><h3>🔧 Powered by</h3><p><a href="https://github.com/searxng/searxng" target="_blank" rel="noopener noreferrer">SearXNG</a>, an open-source metasearch engine.</p></article>
-          <article class="card"><h3>📜 Licensing</h3><p>Search123 is distributed under the <a href="https://github.com/Kaasplank1234/Search123/blob/main/LICENSE">GNU AGPL-3.0</a>.</p></article>
-          <article class="card"><h3>🌍 Open development</h3><p>The project is openly maintained on <a href="https://github.com/Kaasplank1234/Search123">GitHub</a> and welcomes review and contribution.</p></article>
-          <article class="card"><h3>💾 Data handling</h3><p>Search123 aims to minimize unnecessary data collection. Hosting and security services may process technical information required for safe operation.</p></article>
-          <article class="card"><h3>🛡️ Security services</h3><p>Cloudflare protection can involve essential cookies and technical logs needed to secure the website and reduce abuse.</p></article>
-          <article class="card"><h3>⚙️ Transparency</h3><p>Service status is publicly visible via the <a href="https://hetrixtools.com/r/78a317a660bd198f2b8f1bb286ce62f5/">uptime monitoring dashboard</a>.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="github-section">
+    <section class="github-section" aria-labelledby="github-title">
       <div class="github-content">
-        <h2>📖 Open source &amp; transparent</h2>
-        <p>Search123 is an open-source project maintained by Cheesy Studios. The repository is publicly available on GitHub for inspection, contribution, and review.</p>
+        <h2 id="github-title">Open source and project information</h2>
+        <p>Search123 is maintained by Cheesy Studios and powered by SearXNG. The source repository is publicly available for inspection and review. For data handling details, consult the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">privacy policy</a>.</p>
         <a href="https://github.com/Kaasplank1234/Search123" class="github-btn">View Search123 on GitHub →</a>
       </div>
-    </section>
-
-    <section class="recognition-section" aria-labelledby="recognition-title">
-      <h2 class="section-title" id="recognition-title">Cheesy Studios Recognition</h2>
-      <p>Recognition presented by Cheesy Studios for Search123 as a privacy-focused project.</p>
-      <a href="https://search123.dpdns.org" target="_blank" rel="noopener" class="cheesy-cert" aria-label="Search123 — Cheesy Studios Elevated Privacy Certification">
-        <div class="cert-border">
-          <div class="cert-brand">✦ CHEESY STUDIOS ✦</div>
-          <div class="cert-shield" aria-hidden="true">🛡️</div>
-          <div class="cert-title">ELEVATED PRIVACY</div>
-          <div class="cert-title cert-second">CERTIFICATION</div>
-          <div class="cert-line"></div>
-          <div class="cert-recipient">SEARCH123</div>
-          <div class="cert-footer">RECOGNISED PRIVACY-FOCUSED PROJECT</div>
-          <div class="cert-seal">✦ CHEESY STUDIOS RECOGNITION ✦</div>
-        </div>
-      </a>
-      <p class="recognition-disclaimer">This is a recognition by Cheesy Studios, not an independent or government-issued privacy certification.</p>
     </section>
   </main>
 
   <footer>
     <div class="footer-content">
       <h2>Search123</h2>
-      <p>Search123 is hosted by Cheesy Studios and powered by SearXNG.</p>
+      <p>Search123 is powered by SearXNG. Search privacy has limits; review the policy before use.</p>
       <nav class="footer-links" aria-label="Footer links">
         <a href="https://search123.dpdns.org/">Search</a>
         <a href="https://github.com/Kaasplank1234/Search123">GitHub Repository</a>
@@ -231,10 +169,10 @@
         <a href="https://github.com/searxng/searxng">SearXNG</a>
         <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a>
       </nav>
-      <a href="https://www.cheesy-studios.22web.org/homepagina" class="cheesy-studios-btn">💖 Maintained by Cheesy Studios</a>
+      <a href="https://www.cheesy-studios.22web.org/homepagina" class="cheesy-studios-btn">Maintained by Cheesy Studios</a>
       <div class="copyright">
         <p>&copy; <span id="copyright-year"></span> Cheesy Studios. Search123 is licensed under the <a href="https://github.com/Kaasplank1234/Search123/blob/main/LICENSE">GNU Affero General Public License v3.0 (AGPL-3.0)</a>.</p>
-        <p>Search123 is hosted by Cheesy Studios and powered by <a href="https://github.com/searxng/searxng">SearXNG</a>.</p>
+        <p>Search123 is an independently operated SearXNG instance, not an official SearXNG service.</p>
       </div>
     </div>
   </footer>
