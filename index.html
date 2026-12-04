@@ -22,7 +22,9 @@
     nav { gap:22px; }
     nav a { text-decoration:none; font-size:14px; }
     nav a:hover, .privacy-link:hover { text-decoration:underline; }
-    .privacy-link { display:inline-block; padding:6px 10px; border:1px solid #526276; border-radius:6px; font-size:13px; font-weight:650; }
+    .privacy-cluster { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+    .privacy-link { display:inline-block; padding:6px 10px; border:1px solid #526276; border-radius:6px; font-size:13px; font-weight:650; white-space:nowrap; }
+    .privacy-disclaimer { max-width:220px; color:var(--muted); font-size:10px; line-height:1.2; }
     .theme-toggle { width:44px; height:44px; border:2px solid currentColor; border-radius:50%; background:none; color:var(--text); font-size:20px; cursor:pointer; }
     .theme-toggle:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
     main { flex:1; }
@@ -69,6 +71,8 @@
       .header-content { flex-wrap:wrap; justify-content:center; }
       .header-controls { flex-wrap:wrap; justify-content:center; }
       nav { display:none; }
+      .privacy-cluster { align-items:center; }
+      .privacy-disclaimer { max-width:245px; text-align:center; }
       .hero { padding-top:38px; }
       .cta-buttons { flex-direction:column; align-items:center; }
       .btn { width:min(100%,300px); }
@@ -87,7 +91,10 @@
           <a href="https://www.cheesy-studios.22web.org/homepagina">Cheesy Studios</a>
           <a href="https://www.cheesy-studios.22web.org/neem-contact-met-ons-op-faq">Contact</a>
         </nav>
-        <a class="privacy-link" href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">Privacy approach · policy</a>
+        <div class="privacy-cluster">
+          <a class="privacy-link" href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">🔒 Privacy approach</a>
+          <span class="privacy-disclaimer">Cheesy Studios' own approach, not an independent privacy certification.</span>
+        </div>
         <button class="theme-toggle" id="themeToggle" type="button" title="Toggle dark/light mode" aria-label="Toggle dark or light mode">🌙</button>
       </div>
     </div>
@@ -106,11 +113,11 @@
       <div class="privacy-summary" aria-labelledby="privacy-summary-title">
         <h2 id="privacy-summary-title">Search123 privacy summary</h2>
         <ul>
-          <li>Your query goes to the Search123 server and is forwarded to selected external search providers. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-2">Policy §5.2</a> · <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-3">§5.3</a></li>
-          <li>Cloudflare may process your IP address and other technical information to help protect the service. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-5">Policy §5.5</a></li>
-          <li>We do not intentionally keep individual search histories; technical request data may still be processed or logged. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §5.4</a> · <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#8-3">§8.3</a></li>
-          <li>Search123 is not entirely cookie-free: functionality or security cookies may be used. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-6">Policy §5.6</a></li>
-          <li>Search123 reduces tracking, but does not guarantee anonymity — no service can guarantee that. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-9">Policy §5.9</a></li>
+          <li>Your query goes to the Search123 server and is forwarded to selected external search providers. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-2">§5.2–5.3</a></li>
+          <li>Cloudflare may process your IP address and technical information for security. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-5">§5.5</a></li>
+          <li>We do not intentionally keep individual search histories; technical request data may still be processed. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">§5.4, §8.3</a></li>
+          <li>Functionality or security cookies may be used; Search123 is not entirely cookie-free. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-6">§5.6</a></li>
+          <li>Search123 does not guarantee anonymity. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-9">§5.9</a></li>
         </ul>
         <p class="claim-note">This is Cheesy Studios' description of its own approach, not an independent or government-issued privacy certification. Read the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">full privacy policy</a>.</p>
       </div>
@@ -119,16 +126,16 @@
     <section class="section-shell light" aria-labelledby="transparency-title">
       <div class="content-container">
         <h2 class="section-title" id="transparency-title">What we do and do not do</h2>
-        <p class="section-subtitle">These statements describe Search123 specifically. They are not a promise of anonymity; see the linked sections of the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">privacy policy</a>.</p>
+        <p class="section-subtitle">A practical overview of Search123's privacy practices.</p>
         <div class="cards">
-          <article class="card"><h3>We do not intentionally build search profiles</h3><p>Search queries are not intentionally retained by Cheesy Studios for advertising or behavioral profiling. This does not mean all technical request data is immediately deleted. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §§5.2, 5.4</a></p></article>
-          <article class="card"><h3>Search is forwarded server-side</h3><p>Search123's server sends requests to selected external search providers. Those providers receive the query and request metadata associated with our server; their own policies apply. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-3">Policy §5.3</a></p></article>
-          <article class="card"><h3>Cloudflare helps protect the service</h3><p>Cloudflare may analyze IP addresses, browser/device characteristics, request headers and other security information. Security challenges and essential security cookies may be used. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-5">Policy §5.5</a></p></article>
-          <article class="card"><h3>Cookies may be present</h3><p>Search123 does not intentionally use advertising cookies to create behavioral profiles. SearXNG preferences, essential session functions, or Cloudflare security challenges may use cookies depending on configuration. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-6">Policy §5.6</a></p></article>
-          <article class="card"><h3>Technical logs and retention</h3><p>Server, hosting, or security systems may process technical request data. Logging and retention depend on the active configuration; technical records may be kept temporarily for security, maintenance, and troubleshooting. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-4">Policy §5.4</a> · <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#8-3">§8.3</a></p></article>
-          <article class="card"><h3>No promise of complete anonymity</h3><p>Search123 is designed to improve search privacy, not to make searches untraceable. Your browser, network, security services, search providers, and sites you visit can affect privacy. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring#5-9">Policy §5.9</a></p></article>
+          <article class="card"><h3>Search profiles</h3><p>We do not intentionally use searches for targeted advertising or build individual search profiles.</p></article>
+          <article class="card"><h3>Search requests</h3><p>Your query is handled by the Search123 server and forwarded to selected external search providers.</p></article>
+          <article class="card"><h3>Security</h3><p>Cloudflare may process your IP address and technical details to detect abuse and protect availability.</p></article>
+          <article class="card"><h3>Cookies</h3><p>We do not intentionally use advertising cookies for behavioral profiles; preferences or security functions may still use cookies.</p></article>
+          <article class="card"><h3>Technical records</h3><p>Server, hosting, or security systems may process temporary technical data; logging and retention depend on configuration.</p></article>
+          <article class="card"><h3>Anonymity</h3><p>Search123 aims to improve search privacy, but cannot make searches completely anonymous or untraceable.</p></article>
         </div>
-        <p class="policy-callout"><strong>In short:</strong> Search123 reduces tracking, but guarantees no anonymity — no service does. Technical processing by infrastructure and third-party providers remains possible. <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">See the full policy</a>.</p>
+        <p class="policy-callout"><strong>For the full explanation</strong> of search processing, providers, cookies, logs, retention, and privacy limitations, read the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">Cheesy Studios privacy policy</a> (especially section 5 and section 8).</p>
       </div>
     </section>
 
@@ -150,8 +157,8 @@
     <section class="github-section" aria-labelledby="github-title">
       <div class="github-content">
         <h2 id="github-title">Open source and project information</h2>
-        <p>Search123 is maintained by Cheesy Studios and powered by SearXNG. The source repository is publicly available for inspection and review. For data handling details, consult the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">privacy policy</a>.</p>
-        <a href="https://github.com/Kaasplank1234/Search123" class="github-btn">View Search123 on GitHub →</a>
+        <p>The public repository contains the static information site. The SearXNG instance configuration and server-side processing are not part of this public repository. Search123 is maintained by Cheesy Studios and powered by SearXNG. For data handling details, consult the <a href="https://cheesy-studios.tawk.help/article/hieronder-onze-uitgebreide-privacyverklaring">privacy policy</a>.</p>
+        <a href="https://github.com/Kaasplank1234/Search123" class="github-btn">View the public information site on GitHub →</a>
       </div>
     </section>
   </main>
